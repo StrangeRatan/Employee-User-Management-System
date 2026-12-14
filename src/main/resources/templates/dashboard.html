@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+        }
+
+        .sidebar {
+            min-height: 100vh;
+            background: #212529;
+            padding: 25px 15px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #495057;
+        }
+
+        .stat-card {
+            border: none;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-md-2 sidebar">
+
+            <h4 class="text-white mb-4">Employee MS</h4>
+
+            <a href="/">Dashboard</a>
+            <a href="/employees">Employee Management</a>
+            <a href="/employees/new">Add Employee</a>
+            <a href="/roles">Role Management</a>
+
+            <hr class="text-white">
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="btn btn-danger w-100">
+                    Logout
+                </button>
+            </form>
+
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-10 p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2>Admin Dashboard</h2>
+                    <p class="text-muted">Welcome to Employee Management System</p>
+                </div>
+
+                <span class="badge bg-primary p-2">Administrator</span>
+            </div>
+
+            <!-- Statistics -->
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="card stat-card">
+                        <h6 class="text-muted">Total Employees</h6>
+                        <div class="stat-number text-primary"
+                             th:text="${totalEmployees}">0</div>
+                        <a href="/employees">View Employees</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card stat-card">
+                        <h6 class="text-muted">Active Employees</h6>
+                        <div class="stat-number text-success"
+                             th:text="${activeEmployees}">0</div>
+                        <span class="text-muted">Currently active</span>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card stat-card">
+                        <h6 class="text-muted">Inactive Employees</h6>
+                        <div class="stat-number text-danger"
+                             th:text="${inactiveEmployees}">0</div>
+                        <span class="text-muted">Currently inactive</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card mt-5 shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <h4 class="mb-3">Quick Actions</h4>
+
+                    <a href="/employees/new" class="btn btn-primary me-2">
+                        + Add New Employee
+                    </a>
+
+                    <a href="/employees" class="btn btn-outline-dark">
+                        View All Employees
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
